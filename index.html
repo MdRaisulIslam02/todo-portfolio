@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="todo-card">
+        <h1>Todo App</h1>
+
+        <!-- Add Task -->
+        <div class="input-group">
+          <input type="text" id="input" placeholder="Enter your task..." />
+
+          <button id="btn">Add Task</button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats">
+          <div class="stat-box">
+            <h3>Total</h3>
+            <span id="total">0</span>
+          </div>
+
+          <div class="stat-box">
+            <h3>Completed</h3>
+            <span id="done">0</span>
+          </div>
+
+          <div class="stat-box">
+            <h3>Pending</h3>
+            <span id="pending">0</span>
+          </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="filter">
+          <button id="allBtn">All</button>
+
+          <button id="completedBtn">Completed</button>
+
+          <button id="pendingBtn">Pending</button>
+        </div>
+
+        <!-- Todo List -->
+        <ul id="listItem"></ul>
+
+        <!-- Footer Buttons -->
+        <div class="footer-btns">
+          <button id="clearCompleted">Clear Completed</button>
+
+          <button id="clearAll">Clear All</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
