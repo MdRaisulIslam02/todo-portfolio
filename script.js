@@ -1,0 +1,36 @@
+/**
+ * Project: Todo Manager
+ * File: TaskController.js
+ * 
+ * Description: 
+ * Handles the core business logic for managing tasks including 
+ * creation, status tracking, and progress analytics for the 
+ * Nix Software project ecosystem.
+ * 
+ * @version 1.0.0
+ * @author Raisul islam
+ * @date 2026-07-17
+ * 
+ * Changelog:
+ * - Initial implementation of Task CRUD operations.
+ * - Added priority management and status categorization.
+*/
+
+
+//DOM Element
+const input = document.getElementById('input');
+const button = document.getElementById('btn');
+const list = document.getElementById('listItem');
+const total = document.getElementById('total');
+const done = document.getElementById('done');
+const pending = document.getElementById('pending');
+
+//DOM filter Element
+const ftAllBtn = document.getElementById('allBtn');
+const ftCompletedBtn = document.getElementById('completedBtn');
+const ftPendingBtn = document.getElementById('pendingBtn');
+
+//DOM Footer Buttons Element
+const clearCompleted = document.getElementById('clearCompleted')
+const clearAll = document.getElementById('clearAll')
+ 
