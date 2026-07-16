@@ -33,4 +33,32 @@ const ftPendingBtn = document.getElementById('pendingBtn');
 //DOM Footer Buttons Element
 const clearCompleted = document.getElementById('clearCompleted')
 const clearAll = document.getElementById('clearAll')
- 
+
+//create a Toaster animation
+function showToast(message) {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerText = message;
+    container.appendChild(toast);
+
+    //Remove toaster timer
+    setTimeout(() => {
+        toast.remove();
+    },3000);
+}
+
+//Event listener adding a new task
+button.addEventListener('click', () => {
+    const taskValue = input.value.trim();
+    // console.log(taskValue.length);
+    if (taskValue === '') {
+        showToast('Please write something!');
+        return;
+    }
+})
+
+
+
+
+
