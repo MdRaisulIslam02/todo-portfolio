@@ -56,6 +56,14 @@ button.addEventListener('click', () => {
         showToast('Please write something!');
         return;
     }
+
+    //create a list items dom elements
+    const li = document.createElement('li');
+    li.innerText = taskValue;
+
+    list.append(li);
+    input.value = '';
+
 })
 
 
