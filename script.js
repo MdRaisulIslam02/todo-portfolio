@@ -55,6 +55,23 @@ function showToast(message) {
     }, 3000);
 }
 
+//Updates the UI statistics for total, completed, and pending tasks.
+function updateStatistics(){
+    const totalTask = list.childElementCount;
+    const allCheckBox = list.querySelectorAll('.check');
+
+    let completedCount = 0;
+    allCheckBox.forEach((checkbox) =>{
+        if(checkbox.checked){
+            completedCount++;
+        }
+    })
+
+    total.innerText = totalTask;
+    done.innerText = completedCount;
+    pending.innerText = totalTask - completedCount;
+}
+
 //Event listener adding a new task
 button.addEventListener('click', () => {
     const taskValue = input.value.trim();
@@ -86,6 +103,7 @@ button.addEventListener('click', () => {
         }else{
             span.classList.remove('completed');
         }
+        updateStatistics();
     })
 
     deleteBtn.addEventListener('click', ()=>{
@@ -95,11 +113,13 @@ button.addEventListener('click', () => {
         }else{
             showToast('Please Completed the task!');
         }
+        updateStatistics();
     })
 
     list.append(li);
     input.value = '';
     showToast('Task added successfully!');
+    updateStatistics();
 
 })
 
