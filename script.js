@@ -34,6 +34,8 @@ const ftPendingBtn = document.getElementById('pendingBtn');
 const clearCompleted = document.getElementById('clearCompleted')
 const clearAll = document.getElementById('clearAll')
 
+let editingLi = null;
+
 //Enter a key press button
 input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
@@ -88,6 +90,7 @@ button.addEventListener('click', () => {
             <input type="checkbox" class="check">
             <span>${taskValue}</span>
         </div>
+        <button class="editBtn">Edit</button>
         <button class="deleteBtn">X</button>
     `;
 
@@ -95,6 +98,17 @@ button.addEventListener('click', () => {
     const check = li.querySelector('.check');
     const span = li.querySelector('span');
     const deleteBtn = li.querySelector('.deleteBtn');
+    const editBtn = li.querySelector('.editBtn');
+
+    //button update mode
+    if(button.innerText ==='Update' && editingLi !== null){
+        const spanToUpdate = editingLi.querySelector('span');
+        spanToUpdate.innerText = taskValue;
+
+        button.innerText = 'Add';
+        editingLi = null;
+        showToast('Task updated successfully!');
+    }
 
     //checkbox check it
     check.addEventListener('change', ()=>{
@@ -106,6 +120,7 @@ button.addEventListener('click', () => {
         updateStatistics();
     })
 
+    //delete event function
     deleteBtn.addEventListener('click', ()=>{
         if(check.checked){
             li.remove();
@@ -114,6 +129,15 @@ button.addEventListener('click', () => {
             showToast('Please Completed the task!');
         }
         updateStatistics();
+    })
+
+    //edit event function
+    editBtn.addEventListener('click', ()=>{
+        input.value = span.innerText;
+        button.innerText = 'Update';
+        editingLi = li;
+        updateStatistics();
+        input.focus();
     })
 
     list.append(li);
