@@ -35,8 +35,8 @@ const clearCompleted = document.getElementById('clearCompleted')
 const clearAll = document.getElementById('clearAll')
 
 //Enter a key press button
-input.addEventListener('keydown', (e)=>{
-    if(e.key === 'Enter'){
+input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
         button.click();
     }
 });
@@ -52,7 +52,7 @@ function showToast(message) {
     //Remove toaster timer
     setTimeout(() => {
         toast.remove();
-    },3000);
+    }, 3000);
 }
 
 //Event listener adding a new task
@@ -66,7 +66,36 @@ button.addEventListener('click', () => {
 
     //create a list items dom elements
     const li = document.createElement('li');
-    li.innerText = taskValue;
+    li.innerHTML = `
+        <div class="task-content">
+            <input type="checkbox" class="check">
+            <span>${taskValue}</span>
+        </div>
+        <button class="deleteBtn">X</button>
+    `;
+
+    //js dom element
+    const check = li.querySelector('.check');
+    const span = li.querySelector('span');
+    const deleteBtn = li.querySelector('.deleteBtn');
+
+    //checkbox check it
+    check.addEventListener('change', ()=>{
+        if(check.checked){
+            span.classList.add('completed');
+        }else{
+            span.classList.remove('completed');
+        }
+    })
+
+    deleteBtn.addEventListener('click', ()=>{
+        if(check.checked){
+            li.remove();
+            showToast('Remove successfully!')
+        }else{
+            showToast('Please Completed the task!');
+        }
+    })
 
     list.append(li);
     input.value = '';
