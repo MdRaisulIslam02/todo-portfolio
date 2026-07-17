@@ -108,6 +108,9 @@ button.addEventListener('click', () => {
         button.innerText = 'Add';
         editingLi = null;
         showToast('Task updated successfully!');
+        input.value = '';
+        updateStatistics();
+        return;
     }
 
     //checkbox check it
@@ -138,6 +141,28 @@ button.addEventListener('click', () => {
         editingLi = li;
         updateStatistics();
         input.focus();
+    })
+
+    //clearCompleted task
+    clearCompleted.addEventListener('click', () =>{
+        const allTask = list.querySelectorAll('li');
+        let removedCount = 0;;
+
+        allTask.forEach((task) =>{
+            const checkbox = task.querySelector('.check');
+            if(checkbox.checked){
+                task.remove();
+                removedCount++;
+            }
+        })
+
+        if(removedCount > 0){
+            updateStatistics();
+            showToast('Completed tasks cleared!');
+        }else{
+            showToast('No completed tasks to clear!');
+        }
+
     })
 
     list.append(li);
