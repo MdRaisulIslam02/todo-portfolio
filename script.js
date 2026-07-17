@@ -34,6 +34,13 @@ const ftPendingBtn = document.getElementById('pendingBtn');
 const clearCompleted = document.getElementById('clearCompleted')
 const clearAll = document.getElementById('clearAll')
 
+//Enter a key press button
+input.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){
+        button.click();
+    }
+});
+
 //create a Toaster animation
 function showToast(message) {
     const container = document.getElementById('toast-container');
@@ -63,6 +70,7 @@ button.addEventListener('click', () => {
 
     list.append(li);
     input.value = '';
+    showToast('Task added successfully!');
 
 })
 
