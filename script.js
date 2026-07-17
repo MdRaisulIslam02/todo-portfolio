@@ -29,6 +29,7 @@ const pending = document.getElementById('pending');
 const ftAllBtn = document.getElementById('allBtn');
 const ftCompletedBtn = document.getElementById('completedBtn');
 const ftPendingBtn = document.getElementById('pendingBtn');
+const search = document.getElementById('searchInput');
 
 //DOM Footer Buttons Element
 const clearCompleted = document.getElementById('clearCompleted')
@@ -163,6 +164,34 @@ button.addEventListener('click', () => {
             showToast('No completed tasks to clear!');
         }
 
+    })
+
+    //clear all function 
+    clearAll.addEventListener('click', () => {
+        if(list.innerHTML === ''){
+            showToast('Nothing to clear!');
+            return;
+        }
+
+        list.innerHTML = '';
+        updateStatistics();
+        showToast('All tasks cleared successfully!');
+
+    });
+
+
+    //search filter option
+    search.addEventListener('input', ()=>{
+        const keyword = search.value.toLowerCase();
+        const allTask = list.querySelectorAll('li');
+        allTask.forEach((task)=>{
+            const taskText = task.querySelector('span').innerText.toLowerCase();
+            if (taskText.includes(keyword)) {
+                task.style.display = 'flex';
+            } else {
+                task.style.display = 'none';
+            }
+        })
     })
 
     list.append(li);
